@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Retro Ping Pong</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <meta name="mobile-web-app-capable" content="yes">
+</head>
+<body>
+    <div class="game-container">
+        <div class="game-header">
+            <div class="score-container">
+                <div class="player-score">
+                    <span class="score-label">PLAYER</span>
+                    <span id="playerScore" class="score">0</span>
+                </div>
+                <div class="game-title">PONG</div>
+                <div class="ai-score">
+                    <span class="score-label">AI</span>
+                    <span id="aiScore" class="score">0</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="canvas-container">
+            <canvas id="gameCanvas" width="800" height="600"></canvas>
+            <div id="gameOverlay" class="overlay hidden">
+                <div class="overlay-content">
+                    <h2 id="overlayTitle">PAUSED</h2>
+                    <p id="overlayMessage">Touch to continue</p>
+                    <button id="playButton" class="retro-button">PLAY</button>
+                    <button id="resetButton" class="retro-button">RESET</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="game-controls">
+            <button id="pauseButton" class="control-button">⏸</button>
+            <div class="speed-indicator">
+                <span class="speed-label">SPEED</span>
+                <div id="speedBar" class="speed-bar">
+                    <div id="speedFill" class="speed-fill"></div>
+                </div>
+            </div>
+            <button id="soundButton" class="control-button">🔊</button>
+        </div>
+        
+        <div class="touch-zones">
+            <div id="leftTouchZone" class="touch-zone left-zone"></div>
+            <div id="rightTouchZone" class="touch-zone right-zone"></div>
+        </div>
+    </div>
+    
+    <div class="instructions">
+        <p>Touch and drag to move your paddle • Portrait mode recommended</p>
+    </div>
+
+    <script src="touch-controls.js"></script>
+    <script src="ai-opponent.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>
